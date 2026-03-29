@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samreen Fatima | Premium CV Landing Page</title>
+
+
+<!-- Google Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* ===== Global Styles ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Fira Code', monospace; }
+body { background:#0d1117; color:#c9d1d9; line-height:1.6; scroll-behavior:smooth; overflow-x:hidden; }
+
+/* ===== Navbar ===== */
+nav {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 40px; background:#161b22; position:sticky; top:0; z-index:100;
+}
+nav h2 { color:#58a6ff; font-weight:bold; }
+nav a { margin-left:20px; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#1f6feb; }
+
+/* ===== Hero ===== */
+.hero {
+  position:relative; text-align:center; padding:60px 20px 80px 20px; overflow:hidden;
+}
+.hero::before {
+  content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+  background:#0d1117; z-index:0;
+}
+.hero img {
+  width:100%; max-height:450px; object-fit:cover; border-radius:12px;
+  margin-bottom:25px; opacity:0.95; z-index:1; position:relative;
+}
+.hero h1 {
+  font-size:48px; background:linear-gradient(90deg,#58a6ff,#79c0ff);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:10px; animation: fadeInDown 1s ease forwards; z-index:2; position:relative;
+}
+.hero p {
+  color:#8b949e; font-size:20px; margin-bottom:20px; animation: fadeIn 1.2s ease forwards;
+  z-index:2; position:relative;
+}
+.btn { background:linear-gradient(90deg,#58a6ff,#79c0ff); border:none;
+  padding:12px 30px; color:#0d1117; border-radius:30px; cursor:pointer;
+  transition: transform 0.3s; font-weight:bold; z-index:2; position:relative;
+}
+.btn:hover { transform:scale(1.1); }
+
+/* ===== Particle Background ===== */
+#particles {
+  position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;
+}
+
+/* ===== About ===== */
+.about { max-width:800px; margin:auto; text-align:center; padding:60px 20px; opacity:0; transform:translateY(30px); transition:all 1s ease; }
+.about h2 { color:#58a6ff; margin-bottom:20px; font-size:32px; }
+.about p { color:#8b949e; font-size:18px; }
+
+/* ===== Skills ===== */
+.skills { max-width:800px; margin:auto; padding:60px 20px; opacity:0; transform:translateY(30px); transition:all 1s ease; }
+.skills h2 { text-align:center; color:#58a6ff; margin-bottom:20px; }
+.skill-bar { margin:15px 0; }
+.skill-bar p { margin-bottom:5px; }
+.skill-bar-bg { width:100%; height:12px; background:#161b22; border-radius:6px; }
+.skill-bar-fill { height:12px; background:#58a6ff; border-radius:6px; width:0%; transition: width 1.5s ease-in-out; }
+
+/* ===== Projects ===== */
+.projects { max-width:1000px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; padding:60px 20px; opacity:0; transform:translateY(30px); transition:all 1s ease; }
+.project-card { background: rgba(255,255,255,0.05); padding:20px; border-radius:15px; transition: transform 0.3s, background 0.3s; position:relative; overflow:hidden; }
+.project-card:hover { transform:translateY(-8px); background: rgba(255,255,255,0.12); }
+.project-card h3 { color:#58a6ff; margin-bottom:10px; font-size:20px; }
+.project-card p { color:#8b949e; }
+.project-card i { margin-right:8px; color:#79c0ff; }
+
+/* ===== Contact ===== */
+.contact { max-width:600px; margin:auto; text-align:center; padding:60px 20px; opacity:0; transform:translateY(30px); transition:all 1s ease; }
+.contact h2 { color:#58a6ff; margin-bottom:20px; }
+.contact input, .contact textarea { width:90%; padding:12px; margin:10px 0; border-radius:8px; border:none; background:#161b22; color:#c9d1d9; }
+.contact button { background:#58a6ff; color:#0d1117; padding:12px 25px; border-radius:30px; border:none; cursor:pointer; transition: transform 0.3s; font-weight:bold; }
+.contact button:hover { transform:scale(1.05); }
+
+/* ===== Footer ===== */
+footer { text-align:center; padding:20px; background:#161b22; color:#8b949e; }
+
+/* ===== Floating Hire Me Button ===== */
+#float-btn {
+  position:fixed; bottom:25px; right:25px;
+  background:#58a6ff; color:#0d1117; padding:15px 20px;
+  border-radius:50px; font-weight:bold; cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3); transition: transform 0.3s;
+  z-index:100;
+}
+#float-btn:hover { transform:scale(1.1); }
+
+/* ===== Social Icons ===== */
+.socials { text-align:center; margin-top:15px; }
+.socials a { color:#c9d1d9; margin:0 10px; font-size:22px; transition:0.3s; }
+.socials a:hover { color:#58a6ff; }
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeInLeft { from {opacity:0; transform:translateX(-20px);} to {opacity:1; transform:translateX(0);} }
+
+/* ===== Responsive ===== */
+@media(max-width:768px){ .hero h1{ font-size:36px; } .about h2{ font-size:28px; } }
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <h2>Samreen Fatima</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <canvas id="particles"></canvas>
+  <img src="https://img.freepik.com/premium-photo/web-development-coding-programming-internet-technology-business-concept_628331-249.jpg?semt=ais_hybrid&w=740&q=80" alt="Web Development Banner">
+  <h1>Samreen Fatima</h1>
+  <p>Frontend Developer & IT Specialist</p>
+  <button class="btn" onclick="scrollToSection('contact')">Hire Me</button>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <h2>About Me</h2>
+  <p>I am a passionate IT professional specializing in Frontend Development, Canva Design, and Office Automation. I create modern, responsive web solutions that help businesses grow and succeed online.</p>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <div class="skill-bar">
+    <p><i class="fa-brands fa-html5"></i> HTML/CSS</p>
+    <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="90"></div></div>
+  </div>
+  <div class="skill-bar">
+    <p><i class="fa-brands fa-js-square"></i> JavaScript</p>
+    <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
+  </div>
+  <div class="skill-bar">
+    <p><i class="fa-brands fa-react"></i> React</p>
+    <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="75"></div></div>
+  </div>
+  <div class="skill-bar">
+    <p><i class="fa-solid fa-pencil"></i> Canva Design</p>
+    <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="95"></div></div>
+  </div>
+  <div class="skill-bar">
+    <p><i class="fa-solid fa-laptop"></i> Office Automation</p>
+    <div class="skill-bar-bg"><div class="skill-bar-fill" data-level="85"></div></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="projects" id="projects">
+  <div class="project-card">
+    <h3><i class="fa-solid fa-file-code"></i> Landing Pages</h3>
+    <p>Responsive modern landing pages built from scratch.</p>
+  </div>
+  <div class="project-card">
+    <h3><i class="fa-solid fa-image"></i> Canva Designs</h3>
+    <p>Social media and portfolio designs for clients.</p>
+  </div>
+  <div class="project-card">
+    <h3><i class="fa-solid fa-gears"></i> Automation Scripts</h3>
+    <p>Office automation and workflow optimization scripts.</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h2>Contact Me</h2>
+  <input type="text" placeholder="Your Name" id="name">
+  <input type="email" placeholder="Your Email" id="email">
+  <textarea placeholder="Your Message"></textarea>
+  <br>
+  <button onclick="validateForm()">Send Message</button>
+
+  <!-- Social Icons -->
+<div class="socials">
+  <a href="https://www.linkedin.com/in/samreen-fatima/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+  <a href="https://github.com/samreen-fatima/" target="_blank"><i class="fa-brands fa-github"></i></a>
+  <a href="mailto:example@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+  © 2026 Samreen Fatima
+</footer>
+
+<!-- Floating Hire Me Button -->
+<button id="float-btn" onclick="scrollToSection('contact')">Hire Me</button>
+
+<script>
+// ===== Smooth Scroll =====
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// ===== Form Validation =====
+function validateForm(){
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  if(name === "" || email === ""){
+    alert("Please fill all fields.");
+  } else { alert("Message sent successfully!"); }
+}
+
+// ===== Skill Bars Animation =====
+window.addEventListener("scroll", () => {
+  const skills = document.querySelectorAll(".skill-bar-fill");
+  const triggerBottom = window.innerHeight * 0.8;
+  skills.forEach(skill => {
+    const skillTop = skill.getBoundingClientRect().top;
+    if(skillTop < triggerBottom){ skill.style.width = skill.getAttribute("data-level")+"%"; }
+  });
+
+  // Fade in sections
+  const faders = document.querySelectorAll(".about, .skills, .projects, .contact");
+  faders.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    if(top < triggerBottom){ section.style.opacity = 1; section.style.transform = "translateY(0)"; }
+  });
+});
+
+// ===== Particles Animation =====
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = 450;
+
+const particlesArray = [];
+const particleCount = 60;
+
+class Particle {
+  constructor(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random()*3+1;
+    this.speedX = Math.random()*1-0.5;
+    this.speedY = Math.random()*1-0.5;
+  }
+  update(){ this.x += this.speedX; this.y += this.speedY; if(this.x>canvas.width)this.x=0; if(this.x<0)this.x=canvas.width; if(this.y>canvas.height)this.y=0; if(this.y<0)this.y=canvas.height;}
+  draw(){ ctx.fillStyle = "rgba(88,166,255,0.7)"; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); }
+}
+function initParticles(){ particlesArray.length=0; for(let i=0;i<particleCount;i++){ particlesArray.push(new Particle()); } }
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particlesArray.forEach(p=>{ p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+initParticles();
+animateParticles();
+window.addEventListener('resize', ()=>{
+  canvas.width = window.innerWidth; canvas.height = 450;
+  initParticles();
+});
+</script>
+
+</body>
+</html>
